@@ -1,0 +1,5 @@
+- ros_topic_name: "keypress_topic" # random name of your ros2 topic
+  gz_topic_name: "/keyboard/keypress" # specifi name of gazebo topic search on internet for it
+  ros_type_name: "std_msgs/msg/Int32" 
+  gz_type_name: "gz.msgs.Int32"
+  direction: BIDIRECTIONAL  # BIDIRECTIONAL or ROS_TO_GZ or GZ_TO_ROS

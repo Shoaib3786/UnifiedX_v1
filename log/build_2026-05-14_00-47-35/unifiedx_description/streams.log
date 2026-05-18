@@ -1,0 +1,51 @@
+[0.011s] Invoking command in '/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/shoaib-ubuntu/ros2_projects/roboArm_rosws/install/roboarm_proj1:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/src/unifiedx_description -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description
+[0.038s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.208s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.227s] -- Found ament_lint_auto: 0.17.5 (/opt/ros/jazzy/share/ament_lint_auto/cmake)
+[0.308s] -- Added test 'flake8' to check Python code syntax and style conventions
+[0.308s] -- Configured 'flake8' exclude dirs and/or files: 
+[0.309s] -- Added test 'lint_cmake' to check CMake code style
+[0.309s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[0.311s] -- Added test 'xmllint' to check XML markup files
+[0.313s] -- Configuring done (0.3s)
+[0.328s] -- Generating done (0.0s)
+[0.331s] -- Build files have been written to: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description
+[0.334s] Invoked command in '/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/shoaib-ubuntu/ros2_projects/roboArm_rosws/install/roboarm_proj1:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/src/unifiedx_description -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description
+[0.336s] Invoking command in '/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/shoaib-ubuntu/ros2_projects/roboArm_rosws/install/roboarm_proj1:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description -- -j16 -l16
+[0.373s] Invoked command in '/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/shoaib-ubuntu/ros2_projects/roboArm_rosws/install/roboarm_proj1:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description -- -j16 -l16
+[0.382s] Invoking command in '/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/shoaib-ubuntu/ros2_projects/roboArm_rosws/install/roboarm_proj1:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description
+[0.390s] -- Install configuration: ""
+[0.390s] -- Execute custom install script
+[0.391s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/meshes/chassis_link.STL
+[0.399s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/meshes/motor1_Link.STL
+[0.409s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/meshes/motor2_Link.STL
+[0.417s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/meshes/motor3_Link.STL
+[0.426s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/meshes/motor4_Link.STL
+[0.433s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/meshes/tire1_Link.STL
+[0.442s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/meshes/tire2_Link.STL
+[0.449s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/meshes/tire3_Link.STL
+[0.457s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/meshes/tire4_Link.STL
+[0.465s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/meshes/wheel1_Link.STL
+[0.473s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/meshes/wheel2_Link.STL
+[0.480s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/meshes/wheel3_Link.STL
+[0.488s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/meshes/wheel4_Link.STL
+[0.496s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/urdf/unifiedx_vehicle.urdf.xacro
+[0.505s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/urdf/unifiedx_vehicleOLD.urdf.xacro
+[0.517s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/launch/__pycache__/unifiedx_vehicle.launch.cpython-312.pyc
+[0.524s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/launch/unifiedx_vehicle.launch.py
+[0.533s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/ament_index/resource_index/package_run_dependencies/unifiedx_description
+[0.541s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/ament_index/resource_index/parent_prefix_path/unifiedx_description
+[0.549s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/environment/ament_prefix_path.sh
+[0.557s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/environment/ament_prefix_path.dsv
+[0.565s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/environment/path.sh
+[0.572s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/environment/path.dsv
+[0.581s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/local_setup.bash
+[0.588s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/local_setup.sh
+[0.596s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/local_setup.zsh
+[0.605s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/local_setup.dsv
+[0.614s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/package.dsv
+[0.622s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/ament_index/resource_index/packages/unifiedx_description
+[0.631s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/cmake/unifiedx_descriptionConfig.cmake
+[0.639s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/cmake/unifiedx_descriptionConfig-version.cmake
+[0.647s] -- Symlinking: /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_description/share/unifiedx_description/package.xml
+[0.656s] Invoked command in '/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/shoaib-ubuntu/ros2_projects/roboArm_rosws/install/roboarm_proj1:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description

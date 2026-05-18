@@ -1,0 +1,1 @@
+/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description/ament_cmake_environment_hooks/local_setup.bash

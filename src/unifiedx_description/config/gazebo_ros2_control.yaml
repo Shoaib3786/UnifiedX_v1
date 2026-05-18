@@ -1,0 +1,32 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 10
+
+    # Differential Drive Controller
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+      ros__parameters:
+        # Your wheel joints
+        left_wheel_names: ["left_rear_wheel_joint"]
+        right_wheel_names: ["right_rear_wheel_joint"]
+        
+        # Physical parameters
+        wheel_separation: 1.0      # Distance between left and right wheels
+        wheel_radius: 0.25         # Your wheel radius
+        
+        # ROS2 Topics
+        cmd_vel_topic: /cmd_vel
+        odom_topic: /odom
+        
+        # Frames
+        base_frame_id: base_link
+        odom_frame_id: odom
+        
+        # Update rate
+        publish_rate: 50.0
+
+    # Joint State Broadcaster (optional but recommended)
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+      ros__parameters:
+        publish_rate: 50

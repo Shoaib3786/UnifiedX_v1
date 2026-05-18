@@ -1,0 +1,8 @@
+source;share/unifiedx_description/hook/cmake_prefix_path.ps1
+source;share/unifiedx_description/hook/cmake_prefix_path.dsv
+source;share/unifiedx_description/hook/cmake_prefix_path.sh
+source;share/unifiedx_description/local_setup.bash
+source;share/unifiedx_description/local_setup.dsv
+source;share/unifiedx_description/local_setup.ps1
+source;share/unifiedx_description/local_setup.sh
+source;share/unifiedx_description/local_setup.zsh

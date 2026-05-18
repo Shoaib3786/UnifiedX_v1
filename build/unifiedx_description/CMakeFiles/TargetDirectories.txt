@@ -1,0 +1,9 @@
+/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description/CMakeFiles/uninstall.dir
+/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description/CMakeFiles/unifiedx_description_uninstall.dir
+/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description/CMakeFiles/test.dir
+/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description/CMakeFiles/edit_cache.dir
+/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description/CMakeFiles/rebuild_cache.dir
+/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description/CMakeFiles/list_install_components.dir
+/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description/CMakeFiles/install.dir
+/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description/CMakeFiles/install/local.dir
+/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description/CMakeFiles/install/strip.dir

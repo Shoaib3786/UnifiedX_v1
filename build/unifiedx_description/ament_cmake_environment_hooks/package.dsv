@@ -1,0 +1,4 @@
+source;share/unifiedx_description/local_setup.bash
+source;share/unifiedx_description/local_setup.dsv
+source;share/unifiedx_description/local_setup.sh
+source;share/unifiedx_description/local_setup.zsh

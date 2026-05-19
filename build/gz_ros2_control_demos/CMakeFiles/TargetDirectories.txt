@@ -1,0 +1,9 @@
+/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/gz_ros2_control_demos/CMakeFiles/uninstall.dir
+/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/gz_ros2_control_demos/CMakeFiles/gz_ros2_control_demos_uninstall.dir
+/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/gz_ros2_control_demos/CMakeFiles/test.dir
+/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/gz_ros2_control_demos/CMakeFiles/edit_cache.dir
+/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/gz_ros2_control_demos/CMakeFiles/rebuild_cache.dir
+/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/gz_ros2_control_demos/CMakeFiles/list_install_components.dir
+/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/gz_ros2_control_demos/CMakeFiles/install.dir
+/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/gz_ros2_control_demos/CMakeFiles/install/local.dir
+/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/gz_ros2_control_demos/CMakeFiles/install/strip.dir

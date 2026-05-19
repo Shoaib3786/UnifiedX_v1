@@ -1,1 +1,159 @@
-/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/src/unifiedx_description/urdf/unifiedx_vehicle.urdf.xacro
+<?xml version="1.0"?>
+<robot name="unifiedx_vehicle" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:include filename="$(find unifiedx_description)/urdf/unifiedx_vehicle_controller.xacro"/>
+    <xacro:include filename="$(find unifiedx_description)/urdf/unifiedx_vehicle_parameters.xacro"/>
+    
+    <!-- macro for wheel to avoid repetative typing for 
+     wheel links and joints -->
+    <xacro:macro name="wheel" 
+    params="parent_name child_name 
+    joint_type wheel_in_x wheel_in_y wheel_in_z enable_collision:=true">
+
+        <joint name="${child_name}_joint" type="${joint_type}">
+            <parent link="${parent_name}"/>
+            <child link="${child_name}"/>
+            
+            <!-- child link/frame offset from the parent -->
+            <origin xyz="${wheel_in_x} ${wheel_in_y} ${wheel_in_z}" rpy="0 0 0"/>
+
+            <!-- axis of rotation of the joint -->
+            <axis xyz="0 1 0"/> 
+            <limit effort="100.0" velocity="10.0"/>
+            <dynamics damping="1.0" friction="1.0"/>
+        </joint>
+
+        <link name="${child_name}">
+            <visual>
+                <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+                <geometry>
+                    <cylinder radius="${wheel_radius}" length="${wheel_length}"/>
+                </geometry>
+                <material name="green"/>
+            </visual>
+            <xacro:if value="${enable_collision}">
+                <collision>
+                    <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+                    <geometry>
+                        <cylinder radius="${wheel_radius}" length="${wheel_length}"/>
+                    </geometry>
+                    <material name="green"/>
+                </collision>
+            </xacro:if>
+            <inertial>
+                <!-- centre of mass offset from link/frame -->
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <mass value="${wheel_inertia_mass}"/>
+                <inertia ixx="0.0080" ixy="0.0" ixz="0.0" iyy="0.0080" iyz="0.0" izz="0.0156"/>
+            </inertial>
+        </link>
+    </xacro:macro>
+
+   
+    <!-- robot main frame/link also for standard convention of ros2 
+     used name base_link -->
+    <link name="base_link">
+        <visual>
+            <origin xyz="0 0 ${base_mesh_height_loc}" rpy="0 0 0"/>
+            <geometry>
+                <box size="${base_length} ${base_width} ${base_height}"/>
+            </geometry>
+            <material name="white"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 ${base_mesh_height_loc}" rpy="0 0 0"/>
+            <geometry>
+                <box size="${base_length} ${base_width} ${base_height}"/>
+            </geometry>
+            <material name="white"/>
+        </collision>
+        <inertial>
+            <!-- centre of mass offset from link/frame -->
+            <origin xyz="0 0 ${base_mesh_height_loc}" rpy="0 0 0"/>
+            <mass value="${base_inertia_mass}"/>
+            <inertia ixx="0.0845" ixy="0.0" ixz="0.0" iyy="0.1887" iyz="0.0" izz="0.2708"/>
+        </inertial>
+    </link>
+
+    <joint name="carhead_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="carhead_link"/>
+
+        <origin xyz="${carhead_mesh_x_loc} 0 ${carhead_mesh_height_loc}" rpy="0 0 0"/>
+        
+    </joint>
+
+    <!-- this link is just the cubical head of the car -> for me to 
+     identify front side of the car -->
+    <link name="carhead_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <box size="${carhead_length} ${carhead_width} ${carhead_height}"/>
+            </geometry>
+            <material name="green"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <box size="${carhead_length} ${carhead_width} ${carhead_height}"/>
+            </geometry>
+            <material name="green"/>
+        </collision>
+        <inertial>
+            <!-- centre of mass offset from link/frame -->
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <mass value="0.001"/>
+            <inertia ixx="0.0001" ixy="0.0" ixz="0.0" iyy="0.0001" iyz="0.0" izz="0.0001"/>
+        </inertial>
+    </link>
+
+
+    <!-- calling wheel named macro and passing parameter for making 
+     link and joint with base_link-->
+    <xacro:wheel parent_name="base_link" child_name="right_rear_wheel" joint_type="continuous" wheel_in_x="${br_in_x}" wheel_in_y="${br_in_y}" wheel_in_z="${br_in_z}"/>
+    <xacro:wheel parent_name="base_link" child_name="left_rear_wheel" joint_type="continuous" wheel_in_x="${bl_in_x}" wheel_in_y="${bl_in_y}" wheel_in_z="${bl_in_z}"/>
+    <xacro:wheel parent_name="base_link" child_name="right_front_wheel" joint_type="continuous" wheel_in_x="${fr_in_x}" wheel_in_y="${fr_in_y}" wheel_in_z="${fr_in_z}" enable_collision="true"/>
+    <xacro:wheel parent_name="base_link" child_name="left_front_wheel" joint_type="continuous" wheel_in_x="${fl_in_x}" wheel_in_y="${fl_in_y}" wheel_in_z="${fl_in_z}" enable_collision="true"/>
+
+    
+    <!-- ==================== ROS2_CONTROL HARDWARE INTERFACE ==================== -->
+    <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+
+    <!-- LEFT REAR WHEEL -->
+    <joint name="left_rear_wheel_joint">
+        <command_interface name="velocity"> 
+            <param name="min">-1</param>
+            <param name="max">1</param>
+        </command_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="position"/>
+    </joint>
+
+    <!-- RIGHT REAR WHEEL -->
+    <joint name="right_rear_wheel_joint">
+        <command_interface name="velocity"> 
+            <param name="min">-1</param>
+            <param name="max">1</param>
+        </command_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="position"/>
+    </joint>
+
+    <!-- FRONT WHEELS (also need to be listed, even if you only control rear) -->
+    <joint name="left_front_wheel_joint">
+        <state_interface name="velocity"/>
+        <state_interface name="position"/>
+    </joint>
+
+    <joint name="right_front_wheel_joint">
+        <state_interface name="velocity"/>
+        <state_interface name="position"/>
+    </joint>
+    </ros2_control>
+
+</robot>
+    

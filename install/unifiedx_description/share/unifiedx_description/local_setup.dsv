@@ -1,1 +1,2 @@
-/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_description/ament_cmake_environment_hooks/local_setup.dsv
+source;share/unifiedx_description/environment/ament_prefix_path.sh
+source;share/unifiedx_description/environment/path.sh

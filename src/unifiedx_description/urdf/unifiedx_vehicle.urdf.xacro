@@ -1,66 +1,14 @@
 <?xml version="1.0"?>
 <robot name="unifiedx_vehicle" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
+    <xacro:include filename="$(find unifiedx_description)/urdf/unifiedx_vehicle_controller.xacro"/>
+    <xacro:include filename="$(find unifiedx_description)/urdf/unifiedx_vehicle_parameters.xacro"/>
     
-    <!-- robot visual colors -->
-    <material name="white">
-		<color rgba="1 1 1 1"/>
-	</material>
-    
-    <material name="green">
-		<color rgba="0 1 0 1"/>
-	</material>
-
-    <!-- property as variable name with its value to use -->
-    <!-- wheel_link property -->
-    <xacro:property name="wheel_radius" value="0.25"/>
-    <xacro:property name="wheel_length" value="0.08"/>
-    <xacro:property name="wheel_inertia_mass" value="0.5"/>
-
-    <!-- Wheel location properties -->
-    <!-- back-right -->
-    <xacro:property name="br_in_x" value="${-(base_length/2)}"/>
-    <xacro:property name="br_in_y" value="${-(base_width/2)-(wheel_length/2)}"/>
-    <xacro:property name="br_in_z" value="${(wheel_radius)}"/>   
-    <!-- back-left -->
-    <xacro:property name="bl_in_x" value="${-(base_length/2)}"/>
-    <xacro:property name="bl_in_y" value="${(base_width/2)+(wheel_length/2)}"/>
-    <xacro:property name="bl_in_z" value="${(wheel_radius)}"/>
-    
-    <!-- Front right and left wheel is with respect to rear wheels 
-     not wrt to baselink because we are 
-     implementing diff drive car now -->
-    <!-- front-right -->
-    <xacro:property name="fr_in_x" value="${base_length}"/>
-    <xacro:property name="fr_in_y" value="${0}"/>
-    <xacro:property name="fr_in_z" value="${0}"/>
-    <!-- front-left -->
-    <xacro:property name="fl_in_x" value="${(base_length)}"/>
-    <xacro:property name="fl_in_y" value="${0}"/>
-    <xacro:property name="fl_in_z" value="${0}"/>   
-
-
-
-    
-    <!-- Base_link property -->
-    <xacro:property name="base_length" value="1.5"/>
-    <xacro:property name="base_width" value="1.0"/>
-    <xacro:property name="base_height" value="0.12"/>
-    <xacro:property name="base_mesh_height_loc" value="${wheel_radius}"/>
-    <xacro:property name="base_inertia_mass" value="1.0"/>
-
-
-    <!-- carhead_link property -->
-    <xacro:property name="carhead_length" value="0.2"/>
-    <xacro:property name="carhead_width" value="0.2"/>
-    <xacro:property name="carhead_height" value="0.2"/>
-    <xacro:property name="carhead_mesh_height_loc" value="${base_mesh_height_loc + base_height}"/>
-    <xacro:property name="carhead_mesh_x_loc" value="${(base_length/2) - (carhead_length/2)}"/>
-
-
     <!-- macro for wheel to avoid repetative typing for 
      wheel links and joints -->
-    <xacro:macro name="wheel" params="parent_name child_name joint_type wheel_in_x wheel_in_y wheel_in_z ">
+    <xacro:macro name="wheel" 
+    params="parent_name child_name 
+    joint_type wheel_in_x wheel_in_y wheel_in_z enable_collision:=true">
 
         <joint name="${child_name}_joint" type="${joint_type}">
             <parent link="${parent_name}"/>
@@ -71,6 +19,8 @@
 
             <!-- axis of rotation of the joint -->
             <axis xyz="0 1 0"/> 
+            <limit effort="100.0" velocity="10.0"/>
+            <dynamics damping="1.0" friction="1.0"/>
         </joint>
 
         <link name="${child_name}">
@@ -81,13 +31,15 @@
                 </geometry>
                 <material name="green"/>
             </visual>
-            <collision>
-                <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
-                <geometry>
-                    <cylinder radius="${wheel_radius}" length="${wheel_length}"/>
-                </geometry>
-                <material name="green"/>
-            </collision>
+            <xacro:if value="${enable_collision}">
+                <collision>
+                    <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+                    <geometry>
+                        <cylinder radius="${wheel_radius}" length="${wheel_length}"/>
+                    </geometry>
+                    <material name="green"/>
+                </collision>
+            </xacro:if>
             <inertial>
                 <!-- centre of mass offset from link/frame -->
                 <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -159,19 +111,49 @@
 
     <!-- calling wheel named macro and passing parameter for making 
      link and joint with base_link-->
-     <xacro:wheel parent_name="base_link" child_name="right_rear_wheel" joint_type="continuous" wheel_in_x="${br_in_x}" wheel_in_y="${br_in_y}" wheel_in_z="${br_in_z}"/>
-     <xacro:wheel parent_name="base_link" child_name="left_rear_wheel" joint_type="continuous" wheel_in_x="${bl_in_x}" wheel_in_y="${bl_in_y}" wheel_in_z="${bl_in_z}"/>
-     <xacro:wheel parent_name="right_rear_wheel" child_name="right_front_wheel" joint_type="fixed" wheel_in_x="${fr_in_x}" wheel_in_y="${fr_in_y}" wheel_in_z="${fr_in_z}"/>
-     <xacro:wheel parent_name="left_rear_wheel" child_name="left_front_wheel" joint_type="fixed" wheel_in_x="${fl_in_x}" wheel_in_y="${fl_in_y}" wheel_in_z="${fl_in_z}"/>
+    <xacro:wheel parent_name="base_link" child_name="right_rear_wheel" joint_type="continuous" wheel_in_x="${br_in_x}" wheel_in_y="${br_in_y}" wheel_in_z="${br_in_z}"/>
+    <xacro:wheel parent_name="base_link" child_name="left_rear_wheel" joint_type="continuous" wheel_in_x="${bl_in_x}" wheel_in_y="${bl_in_y}" wheel_in_z="${bl_in_z}"/>
+    <xacro:wheel parent_name="base_link" child_name="right_front_wheel" joint_type="continuous" wheel_in_x="${fr_in_x}" wheel_in_y="${fr_in_y}" wheel_in_z="${fr_in_z}" enable_collision="true"/>
+    <xacro:wheel parent_name="base_link" child_name="left_front_wheel" joint_type="continuous" wheel_in_x="${fl_in_x}" wheel_in_y="${fl_in_y}" wheel_in_z="${fl_in_z}" enable_collision="true"/>
 
+    
+    <!-- ==================== ROS2_CONTROL HARDWARE INTERFACE ==================== -->
+    <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
 
-</robot> 
-    <!-- ==================== GAZEBO PLUGIN ====================
-    <gazebo>
-    <plugin name="gz_ros2_control::GazeboSimROS2ControlPlugin" filename="libgz_ros2_control-system.so">
-        This loads the ros2_control framework 
-        <parameters>$(find unifiedx_description)/config/gazebo_ros2_control.yaml</parameters>
-    </plugin>
-    </gazebo> 
+    <!-- LEFT REAR WHEEL -->
+    <joint name="left_rear_wheel_joint">
+        <command_interface name="velocity"> 
+            <param name="min">-1</param>
+            <param name="max">1</param>
+        </command_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="position"/>
+    </joint>
 
-</robot>  -->
+    <!-- RIGHT REAR WHEEL -->
+    <joint name="right_rear_wheel_joint">
+        <command_interface name="velocity"> 
+            <param name="min">-1</param>
+            <param name="max">1</param>
+        </command_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="position"/>
+    </joint>
+
+    <!-- FRONT WHEELS (also need to be listed, even if you only control rear) -->
+    <joint name="left_front_wheel_joint">
+        <state_interface name="velocity"/>
+        <state_interface name="position"/>
+    </joint>
+
+    <joint name="right_front_wheel_joint">
+        <state_interface name="velocity"/>
+        <state_interface name="position"/>
+    </joint>
+    </ros2_control>
+
+</robot>
+    

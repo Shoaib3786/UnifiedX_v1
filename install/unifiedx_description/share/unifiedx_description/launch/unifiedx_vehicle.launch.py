@@ -1,1 +1,0 @@
-/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/src/unifiedx_description/launch/unifiedx_vehicle.launch.py

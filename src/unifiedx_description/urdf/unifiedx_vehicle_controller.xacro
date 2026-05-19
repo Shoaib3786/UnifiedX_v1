@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- ==================== GAZEBO PLUGIN ==================== -->
+    <gazebo>
+        <plugin filename="gz_ros2_control-system"
+            name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+            <parameters>$(find unifiedx_description)/config/gazebo_ros2_control.yaml</parameters>
+        </plugin>
+    </gazebo>
+
+    <gazebo reference="left_rear_wheel_joint">
+        <mu1> 0.2</mu1>
+        <mu2> 0.2</mu2>
+    </gazebo>
+    <gazebo reference="right_rear_wheel_joint">
+        <mu1> 0.2</mu1>
+        <mu2> 0.2</mu2>
+    </gazebo>
+    <gazebo reference="left_front_wheel_joint">
+        <mu1> 0.2</mu1>
+        <mu2> 0.2</mu2>
+    </gazebo>
+    <gazebo reference="right_front_wheel_joint">
+        <mu1> 0.2</mu1>
+        <mu2> 0.2</mu2>
+    </gazebo>
+    
+</robot>

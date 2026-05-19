@@ -1,0 +1,21 @@
+[0.669s] Invoking command in '/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/src/unifiedx_vehicle_py': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_vehicle_py/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_vehicle_py/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/unifiedx_vehicle_py build --build-base /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_vehicle_py/build install --record /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_vehicle_py/install.log --single-version-externally-managed install_data
+[0.877s] running egg_info
+[0.893s] writing ../../build/unifiedx_vehicle_py/unifiedx_vehicle_py.egg-info/PKG-INFO
+[0.893s] writing dependency_links to ../../build/unifiedx_vehicle_py/unifiedx_vehicle_py.egg-info/dependency_links.txt
+[0.893s] writing entry points to ../../build/unifiedx_vehicle_py/unifiedx_vehicle_py.egg-info/entry_points.txt
+[0.893s] writing requirements to ../../build/unifiedx_vehicle_py/unifiedx_vehicle_py.egg-info/requires.txt
+[0.893s] writing top-level names to ../../build/unifiedx_vehicle_py/unifiedx_vehicle_py.egg-info/top_level.txt
+[0.927s] reading manifest file '../../build/unifiedx_vehicle_py/unifiedx_vehicle_py.egg-info/SOURCES.txt'
+[0.927s] writing manifest file '../../build/unifiedx_vehicle_py/unifiedx_vehicle_py.egg-info/SOURCES.txt'
+[0.927s] running build
+[0.927s] running build_py
+[0.927s] running install
+[0.932s] running install_lib
+[0.949s] running install_data
+[0.949s] running install_egg_info
+[0.966s] removing '/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_vehicle_py/lib/python3.12/site-packages/unifiedx_vehicle_py-0.0.0-py3.12.egg-info' (and everything under it)
+[0.966s] Copying ../../build/unifiedx_vehicle_py/unifiedx_vehicle_py.egg-info to /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_vehicle_py/lib/python3.12/site-packages/unifiedx_vehicle_py-0.0.0-py3.12.egg-info
+[0.967s] running install_scripts
+[1.075s] Installing simple_robot_controller script to /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_vehicle_py/lib/unifiedx_vehicle_py
+[1.075s] writing list of installed files to '/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_vehicle_py/install.log'
+[1.102s] Invoked command in '/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/src/unifiedx_vehicle_py' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_vehicle_py/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_vehicle_py/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/unifiedx_vehicle_py build --build-base /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_vehicle_py/build install --record /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_vehicle_py/install.log --single-version-externally-managed install_data

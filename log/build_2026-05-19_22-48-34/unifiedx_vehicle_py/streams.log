@@ -1,0 +1,17 @@
+[0.651s] Invoking command in '/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_vehicle_py': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_vehicle_py/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_vehicle_py/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_vehicle_py/build --no-deps symlink_data
+[0.906s] running develop
+[1.074s] running egg_info
+[1.090s] writing unifiedx_vehicle_py.egg-info/PKG-INFO
+[1.090s] writing dependency_links to unifiedx_vehicle_py.egg-info/dependency_links.txt
+[1.091s] writing entry points to unifiedx_vehicle_py.egg-info/entry_points.txt
+[1.091s] writing requirements to unifiedx_vehicle_py.egg-info/requires.txt
+[1.091s] writing top-level names to unifiedx_vehicle_py.egg-info/top_level.txt
+[1.125s] reading manifest file 'unifiedx_vehicle_py.egg-info/SOURCES.txt'
+[1.125s] writing manifest file 'unifiedx_vehicle_py.egg-info/SOURCES.txt'
+[1.143s] running build_ext
+[1.143s] Creating /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_vehicle_py/lib/python3.12/site-packages/unifiedx-vehicle-py.egg-link (link to .)
+[1.144s] Installing simple_robot_controller script to /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_vehicle_py/lib/unifiedx_vehicle_py
+[1.144s] 
+[1.144s] Installed /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_vehicle_py
+[1.144s] running symlink_data
+[1.174s] Invoked command in '/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_vehicle_py' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_vehicle_py/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_vehicle_py/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_vehicle_py/build --no-deps symlink_data

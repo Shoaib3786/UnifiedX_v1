@@ -1,0 +1,2 @@
+[console_scripts]
+simple_robot_controller = unifiedx_vehicle_py.simple_robot_controller:main

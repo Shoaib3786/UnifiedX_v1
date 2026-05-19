@@ -96,10 +96,10 @@ def generate_launch_description():
     launch_arguments={
             # 'world': 'empty',
             'topic': 'robot_description',
-            'entity_name': 'myUnifiedx',
+            'entity_name': 'unifiedx_vehicle',
             'x': '0.0',
             'y': '0.0',
-            'z': '1.0'
+            'z': '2.0'
         }.items()
     )
     
@@ -125,20 +125,64 @@ def generate_launch_description():
     """
     ros_gz_bridge for establishing keyboard 
     """
-    keystroke_config_file_path=PathJoinSubstitution([unifiedx_pkg_path, 'config', 'keystroke_config.yaml'])
+    # keystroke_config_file_path=PathJoinSubstitution([unifiedx_pkg_path, 'config', 'keystroke_config.yaml'])
+    # config_file_arg = DeclareLaunchArgument(
+    #     name="config_file",
+    #     default_value=keystroke_config_file_path
+    # )
+    
+    # keyboard_stroke_node = Node(
+    #     package="ros_gz_bridge",
+    #     executable="parameter_bridge",
+    #     parameters=[{
+    #             'bridge_name': "mydemo_bridge",
+    #             'config_file': LaunchConfiguration('config_file')
+    #         }]
+
+    # )
+
+    # Add this BEFORE the return LaunchDescription
+    vel_config_file_path=PathJoinSubstitution([unifiedx_pkg_path, 'config', 'cmd_vel_bridging.yaml'])
     config_file_arg = DeclareLaunchArgument(
         name="config_file",
-        default_value=keystroke_config_file_path
+        default_value=vel_config_file_path
     )
-    
-    keyboard_stroke_node = Node(
-        package="ros_gz_bridge",
-        executable="parameter_bridge",
+    parameter_bridge = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
         parameters=[{
-                'bridge_name': "mydemo_bridge",
-                'config_file': LaunchConfiguration('config_file')
-            }]
+            'bridge_name': "mydemo_bridge",
+            'config_file': LaunchConfiguration('config_file')
+        }],
+ 
+        output='screen',
+    )
 
+    """
+    For controllers
+    """
+    controller_config_path = PathJoinSubstitution([unifiedx_pkg_path, 'config', 'gazebo_ros2_control.yaml'])
+    # control_node=Node(
+    #     package="controller_manager",
+    #     executable="ros2_control_node",
+    #     parameters=[controller_config_path],
+    #     output="both",
+    # )
+    
+    # Spawn diff_drive_controller
+    spawn_diff_drive_controller = Node(
+        package="controller_manager",
+        executable="spawner",
+        arguments=["diff_drive_controller", "--param-file", controller_config_path],
+        output="screen",
+    )
+
+    # Spawn joint_state_broadcaster  
+    spawn_joint_state_broadcaster = Node(
+        package="controller_manager",
+        executable="spawner",
+        arguments=["joint_state_broadcaster"],
+        output="screen",
     )
 
 
@@ -150,6 +194,11 @@ def generate_launch_description():
         spawn_model_description, 
         ros_gz_bridge,
         config_file_arg,
-        keyboard_stroke_node
+        # # keyboard_stroke_node,
+        parameter_bridge,
+        # control_node,
+        spawn_diff_drive_controller,
+        spawn_joint_state_broadcaster
+
 
         ])

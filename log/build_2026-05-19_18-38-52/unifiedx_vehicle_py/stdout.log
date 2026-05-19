@@ -1,0 +1,28 @@
+running develop
+Removing /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_vehicle_py/lib/python3.12/site-packages/unifiedx-vehicle-py.egg-link (link to .)
+running egg_info
+writing ../../build/unifiedx_vehicle_py/unifiedx_vehicle_py.egg-info/PKG-INFO
+writing dependency_links to ../../build/unifiedx_vehicle_py/unifiedx_vehicle_py.egg-info/dependency_links.txt
+writing entry points to ../../build/unifiedx_vehicle_py/unifiedx_vehicle_py.egg-info/entry_points.txt
+writing requirements to ../../build/unifiedx_vehicle_py/unifiedx_vehicle_py.egg-info/requires.txt
+writing top-level names to ../../build/unifiedx_vehicle_py/unifiedx_vehicle_py.egg-info/top_level.txt
+reading manifest file '../../build/unifiedx_vehicle_py/unifiedx_vehicle_py.egg-info/SOURCES.txt'
+writing manifest file '../../build/unifiedx_vehicle_py/unifiedx_vehicle_py.egg-info/SOURCES.txt'
+running build
+running build_py
+copying unifiedx_vehicle_py/simple_robot_controller.py -> /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_vehicle_py/build/lib/unifiedx_vehicle_py
+running install
+running install_lib
+creating /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_vehicle_py/lib/python3.12/site-packages/unifiedx_vehicle_py
+copying /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_vehicle_py/build/lib/unifiedx_vehicle_py/__init__.py -> /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_vehicle_py/lib/python3.12/site-packages/unifiedx_vehicle_py
+copying /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_vehicle_py/build/lib/unifiedx_vehicle_py/simple_robot_controller.py -> /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_vehicle_py/lib/python3.12/site-packages/unifiedx_vehicle_py
+byte-compiling /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_vehicle_py/lib/python3.12/site-packages/unifiedx_vehicle_py/__init__.py to __init__.cpython-312.pyc
+byte-compiling /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_vehicle_py/lib/python3.12/site-packages/unifiedx_vehicle_py/simple_robot_controller.py to simple_robot_controller.cpython-312.pyc
+running install_data
+copying resource/unifiedx_vehicle_py -> /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_vehicle_py/share/ament_index/resource_index/packages
+copying package.xml -> /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_vehicle_py/share/unifiedx_vehicle_py
+running install_egg_info
+Copying ../../build/unifiedx_vehicle_py/unifiedx_vehicle_py.egg-info to /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_vehicle_py/lib/python3.12/site-packages/unifiedx_vehicle_py-0.0.0-py3.12.egg-info
+running install_scripts
+Installing simple_robot_controller script to /home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/install/unifiedx_vehicle_py/lib/unifiedx_vehicle_py
+writing list of installed files to '/home/shoaib-ubuntu/ros2_projects/unifiedx_rosws/build/unifiedx_vehicle_py/install.log'

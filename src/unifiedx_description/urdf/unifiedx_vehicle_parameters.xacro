@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+     <!-- robot visual colors -->
+    <material name="white">
+		<color rgba="1 1 1 1"/>
+	</material>
+    
+    <material name="green">
+		<color rgba="0 1 0 1"/>
+	</material>
+
+
+    <!-- property as variable name with its value to use -->
+    <!-- wheel_link property -->
+    <xacro:property name="wheel_radius" value="0.25"/>
+    <xacro:property name="wheel_length" value="0.08"/>
+    <xacro:property name="wheel_inertia_mass" value="0.2"/>
+
+    <!-- Wheel location properties -->
+    <!-- back-right -->
+    <xacro:property name="br_in_x" value="${-(base_length/2)}"/>
+    <xacro:property name="br_in_y" value="${-(base_width/2)-(wheel_length/2)}"/>
+    <xacro:property name="br_in_z" value="${(wheel_radius)}"/>   
+    <!-- back-left -->
+    <xacro:property name="bl_in_x" value="${-(base_length/2)}"/>
+    <xacro:property name="bl_in_y" value="${(base_width/2)+(wheel_length/2)}"/>
+    <xacro:property name="bl_in_z" value="${(wheel_radius)}"/>
+    
+    <!-- Front right and left wheel is with respect to rear wheels 
+     not wrt to baselink because we are 
+     implementing diff drive car now -->
+    <!-- front-right -->
+    <!-- front-right (relative to base_link, not rear wheel) -->
+    <xacro:property name="fr_in_x" value="${(base_length/2)}"/>
+    <xacro:property name="fr_in_y" value="${-(base_width/2)-(wheel_length/2)}"/>
+    <xacro:property name="fr_in_z" value="${wheel_radius}"/>
+    <!-- front-left (relative to base_link, not rear wheel) -->
+    <xacro:property name="fl_in_x" value="${(base_length/2)}"/>
+    <xacro:property name="fl_in_y" value="${(base_width/2)+(wheel_length/2)}"/>
+    <xacro:property name="fl_in_z" value="${wheel_radius}"/>
+
+
+   
+    <!-- Base_link property -->
+    <xacro:property name="base_length" value="1.5"/>
+    <xacro:property name="base_width" value="1.0"/>
+    <xacro:property name="base_height" value="0.12"/>
+    <xacro:property name="base_mesh_height_loc" value="${wheel_radius}"/>
+    <xacro:property name="base_inertia_mass" value="1.0"/>
+
+
+    <!-- carhead_link property -->
+    <xacro:property name="carhead_length" value="0.2"/>
+    <xacro:property name="carhead_width" value="0.2"/>
+    <xacro:property name="carhead_height" value="0.2"/>
+    <xacro:property name="carhead_mesh_height_loc" value="${base_mesh_height_loc + base_height}"/>
+    <xacro:property name="carhead_mesh_x_loc" value="${(base_length/2) - (carhead_length/2)}"/>
+
+
+    
+</robot>
